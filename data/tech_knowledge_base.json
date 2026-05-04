@@ -1,0 +1,107 @@
+[
+  {
+    "id": "kb-001",
+    "title": "Vector Embeddings Explained",
+    "content": "Vector embeddings are dense numerical representations of data — text, images, or audio — that capture semantic meaning in a high-dimensional space. Words or sentences with similar meanings are placed close together in this space, enabling similarity search by computing cosine distance or dot product between vectors. Models like OpenAI text-embedding-3-small produce 1536-dimensional embeddings and are the foundation of semantic search, recommendation engines, duplicate detection, and retrieval-augmented generation (RAG). Unlike keyword search which looks for exact string matches, vector search finds conceptually similar content even when the words are completely different.",
+    "category": "AI Fundamentals",
+    "tags": ["embeddings", "vectors", "semantic-search", "openai", "nlp", "machine-learning"]
+  },
+  {
+    "id": "kb-002",
+    "title": "Retrieval-Augmented Generation (RAG) Architecture",
+    "content": "RAG combines a retrieval system with a generative language model to produce accurate, grounded responses. The process: (1) user query is embedded into a vector, (2) the vector store retrieves the top-K semantically similar documents, (3) retrieved documents are injected into the LLM prompt as context, (4) the LLM generates a response grounded in the retrieved facts. RAG solves hallucination by giving the model factual context. It also enables knowledge cutoff bypass since the vector store can be updated without retraining the model. Key parameters: chunk size, overlap, top-K retrieval, and context window size all significantly affect response quality.",
+    "category": "AI Architecture",
+    "tags": ["rag", "llm", "retrieval", "grounding", "hallucination", "vector-search", "gpt"]
+  },
+  {
+    "id": "kb-003",
+    "title": "Semantic Search vs Keyword Search: A Technical Comparison",
+    "content": "Keyword search (BM25, TF-IDF) matches on exact terms and their statistical frequency across documents. It is fast, deterministic, and requires no ML infrastructure but fails on synonyms, paraphrases, and conceptual queries. Semantic search embeds the query and documents into vector space and retrieves by cosine similarity, capturing meaning regardless of surface form. The tradeoff: semantic search requires an embedding model and vector database with sub-millisecond ANN (approximate nearest neighbor) lookup, while keyword search is cheaper to run. Hybrid search combines both using Reciprocal Rank Fusion (RRF) for the best of both worlds. For production systems, hybrid search with reranking (Cohere, cross-encoders) consistently outperforms either alone.",
+    "category": "Search Technology",
+    "tags": ["semantic-search", "keyword-search", "bm25", "hybrid-search", "reranking", "ann"]
+  },
+  {
+    "id": "kb-004",
+    "title": "Fine-Tuning Large Language Models: Techniques and Trade-offs",
+    "content": "Fine-tuning adapts a pre-trained LLM to a specific task or domain. Full fine-tuning updates all model weights — effective but computationally expensive (requires A100-class GPUs). Parameter-Efficient Fine-Tuning (PEFT) methods like LoRA and QLoRA add small trainable adapter layers (typically 0.1-1% of total parameters), making fine-tuning feasible on consumer hardware. RLHF (Reinforcement Learning from Human Feedback) aligns model outputs with human preferences. Instruction fine-tuning (SFT) teaches models to follow formatted instructions. For most production use cases, RAG with prompt engineering outperforms fine-tuning at lower cost. Fine-tuning is best reserved for style adaptation, domain jargon, or structured output formatting.",
+    "category": "AI / ML",
+    "tags": ["fine-tuning", "lora", "rlhf", "peft", "llm", "training", "gpt", "transformers"]
+  },
+  {
+    "id": "kb-005",
+    "title": "Vector Database Comparison: Pinecone vs Weaviate vs Qdrant",
+    "content": "Pinecone is a fully managed, serverless vector database optimized for production deployments with minimal ops overhead. It supports namespaces for multi-tenancy, metadata filtering, and hybrid search. Weaviate is an open-source vector database with built-in ML model integrations and a GraphQL API. Qdrant is an open-source database written in Rust, known for its performance, payload filtering, and quantization support. Pinecone suits teams wanting zero infrastructure management; Weaviate or Qdrant suit teams needing self-hosted control. All three support HNSW (Hierarchical Navigable Small World) indexing for sub-millisecond ANN queries at scale.",
+    "category": "Infrastructure",
+    "tags": ["pinecone", "weaviate", "qdrant", "vector-database", "hnsw", "ann", "self-hosted"]
+  },
+  {
+    "id": "kb-006",
+    "title": "Background Job Processing with BullMQ and Redis",
+    "content": "BullMQ is a Node.js queue library built on Redis for reliable background job processing with retries, priorities, and delayed jobs. Architecture: producers add jobs to a queue; workers consume and process them. Critical config: BullMQ requires ioredis connections with maxRetriesPerRequest: null or it throws on blocking BRPOP commands. Use separate Redis connections for BullMQ vs general caching — BullMQ holds connections open indefinitely. Job deduplication via jobId prevents double-processing during high-throughput upserts. Exponential backoff with jitter is best practice for retry delays to avoid thundering herd on downstream services. Monitor queue depth with BullMQ's built-in getWaiting() and getActive() methods.",
+    "category": "Backend Engineering",
+    "tags": ["bullmq", "redis", "queues", "workers", "background-jobs", "nodejs", "retry"]
+  },
+  {
+    "id": "kb-007",
+    "title": "Prompt Engineering Best Practices for Production Systems",
+    "content": "System prompts establish persona, capabilities, and constraints. Use XML tags or markdown headers to separate context, instructions, and user input — this significantly improves instruction following in Claude and GPT-4. Chain-of-thought prompting (add 'think step by step') improves reasoning accuracy on complex tasks. Few-shot examples within the prompt outperform zero-shot for structured output tasks. For RAG systems: inject retrieved context before the question, not after. Use temperature 0 for deterministic tasks (extraction, classification) and 0.7+ for creative tasks. Always include output format specifications and example JSON schemas to enforce structured responses.",
+    "category": "AI / ML",
+    "tags": ["prompt-engineering", "llm", "chain-of-thought", "few-shot", "rag", "temperature", "claude", "gpt"]
+  },
+  {
+    "id": "kb-008",
+    "title": "Docker Multi-Stage Builds for Node.js APIs",
+    "content": "Multi-stage builds reduce production image size by separating build dependencies from runtime. Stage 1 (builder): use node:20-alpine, install all devDependencies, run tsc or build scripts. Stage 2 (runner): use node:20-alpine, copy only the compiled output and production node_modules. This typically reduces image size from 800MB to 120MB. Key optimizations: pin exact dependency versions in package-lock.json, copy package*.json before source files to leverage Docker layer caching, use .dockerignore to exclude node_modules and .env files, run as non-root user (USER node) for security. Use docker-compose for local development with volume mounts for hot-reload.",
+    "category": "DevOps",
+    "tags": ["docker", "nodejs", "multi-stage", "devops", "containers", "cicd", "optimization"]
+  },
+  {
+    "id": "kb-009",
+    "title": "JWT Authentication: Access Tokens, Refresh Tokens, and Rotation",
+    "content": "Access tokens are short-lived JWTs (15 minutes) signed with a secret; they are stateless and cannot be revoked without a blocklist. Refresh tokens are long-lived (7-30 days), stored in the database, and exchanged for new access tokens. Refresh token rotation issues a new refresh token on each use and invalidates the old one, detecting replay attacks. Store refresh tokens in httpOnly cookies (not localStorage) to prevent XSS theft. On password change, invalidate all refresh tokens for that user. Never store sensitive data in JWT payloads — they are base64-encoded, not encrypted. Use RS256 (asymmetric) for multi-service architectures where multiple services verify tokens.",
+    "category": "Security",
+    "tags": ["jwt", "authentication", "access-token", "refresh-token", "rotation", "security", "cookies"]
+  },
+  {
+    "id": "kb-010",
+    "title": "Redis Caching Patterns for High-Traffic APIs",
+    "content": "Cache-aside (lazy loading) is the most common pattern: application checks cache before DB, writes back on miss. Write-through updates cache synchronously on every DB write — consistent but slower writes. Write-behind (write-back) buffers DB writes in Redis, flushing asynchronously — fast but risks data loss on crash. TTL strategy: short TTLs (60s) for volatile data, longer TTLs (1h-24h) for reference data, no TTL for session tokens managed by explicit invalidation. Cache stampede prevention: use probabilistic early expiration or mutex locks. In Node.js, ioredis pipeline() batches multiple commands into one round-trip, reducing latency by 3-5x for bulk reads.",
+    "category": "Backend Engineering",
+    "tags": ["redis", "caching", "cache-aside", "ttl", "ioredis", "performance", "write-through"]
+  },
+  {
+    "id": "kb-011",
+    "title": "OpenAI Embeddings API: Choosing the Right Model",
+    "content": "OpenAI offers three embedding models. text-embedding-3-small (1536 dimensions, $0.02/1M tokens): best price-performance ratio, suitable for most semantic search and RAG applications. text-embedding-3-large (3072 dimensions, $0.13/1M tokens): highest quality, best for critical applications where retrieval accuracy directly impacts revenue. text-embedding-ada-002 (1536 dimensions, legacy): older model, still widely used but outperformed by v3 models on MTEB benchmarks. For vector databases, use Matryoshka dimension reduction to store shorter embeddings (e.g., 256 dims) and reduce storage costs by 6x with minimal accuracy loss on text-embedding-3 models. Batch embed in groups of 100-500 texts to minimize API calls and cost.",
+    "category": "AI / ML",
+    "tags": ["openai", "embeddings", "text-embedding", "api", "cost-optimization", "matryoshka", "rag"]
+  },
+  {
+    "id": "kb-012",
+    "title": "Prisma ORM: Type-Safe Database Access in TypeScript",
+    "content": "Prisma generates a fully type-safe client from your schema.prisma file, catching query errors at compile time rather than runtime. Key patterns: use select to avoid over-fetching (never SELECT *), use include sparingly and avoid N+1 queries by using nested includes or $queryRaw. Transactions wrap multiple operations atomically with prisma.$transaction(). For bulk operations, createMany is significantly faster than looping create(). Prisma Migrate generates SQL migrations from schema changes — always review generated SQL before applying to production. Use prisma.$queryRaw with Prisma.sql template literal for complex queries; never concatenate user input into raw queries (SQL injection risk).",
+    "category": "Backend Engineering",
+    "tags": ["prisma", "orm", "typescript", "postgresql", "type-safety", "migrations", "database"]
+  },
+  {
+    "id": "kb-013",
+    "title": "API Rate Limiting: Strategies and Implementation",
+    "content": "Token bucket allows bursting up to N requests then refills at a fixed rate — best for bursty traffic patterns. Fixed window counts requests per time window; simple but vulnerable to boundary spikes. Sliding window log is accurate but memory-intensive. Sliding window counter approximates sliding window using two fixed window counters — good accuracy at low memory cost. Implement with Redis INCR + EXPIRE for atomic, distributed rate limiting across multiple API servers. Apply tighter limits to auth endpoints (20 req/15min) to prevent brute force and credential stuffing. Return Retry-After header so well-behaved clients know when to retry. Use express-rate-limit with a Redis store (rate-limit-redis) for multi-instance deployments.",
+    "category": "Security",
+    "tags": ["rate-limiting", "token-bucket", "redis", "brute-force", "api-security", "express"]
+  },
+  {
+    "id": "kb-014",
+    "title": "Webhook Security with HMAC Signatures",
+    "content": "HMAC (Hash-based Message Authentication Code) verifies both the authenticity and integrity of webhook payloads. The sender computes HMAC-SHA256 over the raw request body using a shared secret and sends it in a header (e.g., X-Signature: sha256=<hex>). The receiver recomputes the HMAC over the received body and compares using a timing-safe comparison (crypto.timingSafeEqual in Node.js) to prevent timing attacks. Critical: compute HMAC over the raw body bytes, not the parsed JSON object — re-serialization can change key order or formatting. Always validate Content-Type is application/json before parsing. Rotate webhook secrets periodically and provide a grace period where both old and new secrets are accepted to enable zero-downtime rotation.",
+    "category": "Security",
+    "tags": ["webhooks", "hmac", "security", "sha256", "signatures", "authentication", "timing-attack"]
+  },
+  {
+    "id": "kb-015",
+    "title": "PostgreSQL Full-Text Search vs pgvector for AI Applications",
+    "content": "PostgreSQL full-text search (tsvector + GIN index) handles BM25-style keyword matching natively — fast, no external dependencies, supports 40+ languages with stemming. pgvector extension adds HNSW and IVFFlat indexes for sub-millisecond approximate nearest-neighbor queries on float32 vectors up to 16,000 dimensions. For hybrid search, use pg_search (ParadeDB) which exposes BM25 scoring from within PostgreSQL, enabling single-query hybrid retrieval with score fusion. Pinecone and dedicated vector DBs outperform pgvector at 10M+ vector scale due to purpose-built indexing structures. For datasets under 1M vectors, pgvector with HNSW provides comparable quality with the operational simplicity of keeping everything in one database.",
+    "category": "Database",
+    "tags": ["postgresql", "pgvector", "full-text-search", "hnsw", "hybrid-search", "bm25", "vector-database"]
+  }
+]

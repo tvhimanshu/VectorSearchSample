@@ -1,0 +1,182 @@
+[
+  {
+    "id": "prod-001",
+    "title": "Sony WH-1000XM5 Wireless Noise-Cancelling Headphones",
+    "description": "Industry-leading noise cancellation with two processors and eight microphones. Up to 30-hour battery life with quick charging. Multipoint connection lets you pair with two devices simultaneously. Foldable design for travel-friendly portability. Optimized for voice calls with precise voice pickup technology.",
+    "brand": "Sony",
+    "category": "Electronics",
+    "price": 349.99,
+    "tags": ["headphones", "noise-cancelling", "wireless", "bluetooth", "audio"]
+  },
+  {
+    "id": "prod-002",
+    "title": "Apple AirPods Pro (2nd Generation)",
+    "description": "Active Noise Cancellation up to 2x more effective than the previous generation. Adaptive Transparency lets outside sound in while reducing loud environmental noise. Personalized Spatial Audio with dynamic head tracking. Up to 6 hours listening time with ANC enabled. MagSafe charging case provides 30 hours total battery.",
+    "brand": "Apple",
+    "category": "Electronics",
+    "price": 249.00,
+    "tags": ["earbuds", "noise-cancelling", "wireless", "apple", "spatial-audio"]
+  },
+  {
+    "id": "prod-003",
+    "title": "Logitech MX Master 3S Wireless Mouse",
+    "description": "8K DPI any-surface tracking including glass. Quiet clicks with 90% noise reduction. MagSpeed electromagnetic scrolling that is 90% faster than mechanical scroll wheels. USB-C charging with 70-day battery life. Works on multiple computers with Easy-Switch button. Ergonomic design reduces hand fatigue during long work sessions.",
+    "brand": "Logitech",
+    "category": "Electronics",
+    "price": 99.99,
+    "tags": ["mouse", "wireless", "ergonomic", "productivity", "scroll-wheel"]
+  },
+  {
+    "id": "prod-004",
+    "title": "Samsung 65\" Neo QLED 4K Smart TV QN90C",
+    "description": "Neo Quantum Processor 4K uses AI upscaling to transform lower-resolution content into stunning 4K detail. Quantum Mini LEDs provide precise control over brightness zones, delivering deep blacks and brilliant highlights. Anti-Reflection technology with ultra-viewing-angle panel. Built-in Gaming Hub streams cloud games without a console.",
+    "brand": "Samsung",
+    "category": "Electronics",
+    "price": 1499.99,
+    "tags": ["tv", "4k", "qled", "smart-tv", "gaming", "hdr"]
+  },
+  {
+    "id": "prod-005",
+    "title": "Anker 735 Charger GaNPrime 65W",
+    "description": "Charges a MacBook Pro to 50% in 36 minutes. Three ports — 2 USB-C and 1 USB-A — charge three devices simultaneously at full speed. GaN II technology runs cooler and charges faster than conventional chargers. ActiveShield 2.0 monitors temperature 3 million times per day. Ultra-compact design is 47% smaller than original Apple charger.",
+    "brand": "Anker",
+    "category": "Electronics",
+    "price": 45.99,
+    "tags": ["charger", "usb-c", "gan", "fast-charging", "travel", "compact"]
+  },
+  {
+    "id": "prod-006",
+    "title": "Nike Air Max 270 Running Shoes",
+    "description": "Nike's biggest heel Air unit yet delivers an extremely cushioned ride. Mesh upper construction offers lightweight breathability with targeted support zones. Foam midsole adds a soft, springy feel underfoot. Rubber outsole with flex grooves for natural motion. Inspired by the Air Max 93 and Air Max 180, it blends lifestyle comfort with sport performance.",
+    "brand": "Nike",
+    "category": "Footwear",
+    "price": 150.00,
+    "tags": ["running", "air-max", "cushioning", "breathable", "lifestyle"]
+  },
+  {
+    "id": "prod-007",
+    "title": "Adidas Ultraboost 23 Running Shoes",
+    "description": "Linear Energy Push system combines responsive BOOST midsole with a stiff, lightweight Torsion System for a propulsive stride. Primeknit+ upper wraps the foot in a supportive, sock-like fit. Continental rubber outsole provides durable grip in wet and dry conditions. Made partly with Parley ocean plastic for sustainable performance.",
+    "brand": "Adidas",
+    "category": "Footwear",
+    "price": 190.00,
+    "tags": ["running", "boost", "responsive", "knit", "sustainable", "marathon"]
+  },
+  {
+    "id": "prod-008",
+    "title": "Timberland 6\" Premium Waterproof Boots",
+    "description": "Full-grain waterproof leather upper with seam-sealed waterproof construction keeps feet dry in any weather. Anti-fatigue technology absorbs shock and returns energy with a cone-shaped geometry underfoot. Direct-attach, seam-sealed waterproof boots. Padded collar for comfort and support. Lug rubber outsole for durable traction on rugged terrain.",
+    "brand": "Timberland",
+    "category": "Footwear",
+    "price": 210.00,
+    "tags": ["boots", "waterproof", "hiking", "leather", "outdoor", "winter"]
+  },
+  {
+    "id": "prod-009",
+    "title": "Vans Old Skool Platform Sneakers",
+    "description": "Classic Old Skool silhouette elevated with a chunky vulcanized platform sole for a modern fashion-forward look. Canvas and suede uppers with reinforced toe caps and heel. Signature side stripe in white. Padded tongue and collar for comfort. Waffle outsole for grip. Available in a wide range of colorways from solid black to bold prints.",
+    "brand": "Vans",
+    "category": "Footwear",
+    "price": 80.00,
+    "tags": ["sneakers", "platform", "casual", "streetwear", "classic", "fashion"]
+  },
+  {
+    "id": "prod-010",
+    "title": "New Balance 990v6 Made in USA",
+    "description": "Six generations of refinement in the iconic 990 series. ENCAP midsole technology combines a polyurethane rim with an EVA core for superior durability and support. Pigskin and mesh upper construction balances breathability with structure. Blown rubber outsole for responsive cushioning. Proudly manufactured in New England factories.",
+    "brand": "New Balance",
+    "category": "Footwear",
+    "price": 184.99,
+    "tags": ["running", "made-in-usa", "premium", "encap", "classic", "everyday"]
+  },
+  {
+    "id": "prod-011",
+    "title": "Designing Data-Intensive Applications",
+    "description": "The go-to guide for software engineers working with distributed systems, databases, and large-scale data processing. Martin Kleppmann covers the principles behind reliable, scalable, and maintainable systems. Topics include replication, partitioning, transactions, consensus algorithms, stream processing, and batch processing. Essential reading for backend engineers building production data systems.",
+    "brand": "O'Reilly Media",
+    "category": "Books",
+    "price": 54.99,
+    "tags": ["distributed-systems", "databases", "backend", "engineering", "architecture", "replication"]
+  },
+  {
+    "id": "prod-012",
+    "title": "The Pragmatic Programmer: 20th Anniversary Edition",
+    "description": "A timeless guide to software craftsmanship covering career philosophy, coding practices, and problem-solving strategies. Covers topics from DRY principles and orthogonality to tracer bullets and domain languages. Updated for modern development with new topics including career development in the age of AI. Required reading for developers who want to grow beyond writing code into building lasting software.",
+    "brand": "Addison-Wesley",
+    "category": "Books",
+    "price": 49.99,
+    "tags": ["software-engineering", "best-practices", "career", "craftsmanship", "coding"]
+  },
+  {
+    "id": "prod-013",
+    "title": "Clean Code: A Handbook of Agile Software Craftsmanship",
+    "description": "Robert C. Martin presents a comprehensive guide to writing readable, maintainable, and elegant code. Covers naming conventions, function design, error handling, unit testing, and refactoring. Each chapter includes real-world Java examples showing transformation from messy code to clean code. A must-read before joining any professional engineering team.",
+    "brand": "Prentice Hall",
+    "category": "Books",
+    "price": 44.99,
+    "tags": ["clean-code", "refactoring", "software-engineering", "java", "agile", "testing"]
+  },
+  {
+    "id": "prod-014",
+    "title": "Python Machine Learning by Sebastian Raschka",
+    "description": "A hands-on guide to machine learning and deep learning with Python, scikit-learn, and PyTorch. Covers supervised and unsupervised learning algorithms, neural network architectures, CNNs, RNNs, transformers, and best practices for model evaluation. Third edition updated for modern frameworks. Ideal for data scientists and ML engineers building real-world models.",
+    "brand": "Packt Publishing",
+    "category": "Books",
+    "price": 39.99,
+    "tags": ["machine-learning", "python", "deep-learning", "pytorch", "scikit-learn", "ai"]
+  },
+  {
+    "id": "prod-015",
+    "title": "System Design Interview: An Insider's Guide (Volume 2)",
+    "description": "Covers advanced system design problems including proximity services, nearby friends, Google Maps, distributed message queues, S3-like object storage, real-time gaming leaderboards, and payment systems. Each chapter walks through requirements clarification, capacity estimation, high-level design, deep dive, and wrap-up. Ideal preparation for senior engineering interviews at FAANG companies.",
+    "brand": "Independently Published",
+    "category": "Books",
+    "price": 35.99,
+    "tags": ["system-design", "interviews", "scalability", "distributed-systems", "career"]
+  },
+  {
+    "id": "prod-016",
+    "title": "KitchenAid Artisan 5-Quart Stand Mixer",
+    "description": "Tilt-head design with 10 speeds and a 325-watt motor handles everything from fluffy whipped cream to stiff bread dough. Includes flat beater, dough hook, and wire whip attachments. Over 10 optional hub attachments available for pasta making, meat grinding, ice cream churning, and more. Available in over 20 color options to match any kitchen aesthetic.",
+    "brand": "KitchenAid",
+    "category": "Kitchen",
+    "price": 449.95,
+    "tags": ["stand-mixer", "baking", "cooking", "attachments", "kitchen-appliance"]
+  },
+  {
+    "id": "prod-017",
+    "title": "Ninja Professional BL610 Blender",
+    "description": "900-watt motor pulverizes ice, frozen fruit, and tough ingredients in seconds. Total Crushing Technology blades crush ice into snow and blend whole fruits and vegetables with ease. 72-ounce total crushing pitcher ideal for large batches of smoothies, frozen drinks, and soups. Dishwasher-safe pitcher and blades for easy cleanup. XL capacity serves multiple people.",
+    "brand": "Ninja",
+    "category": "Kitchen",
+    "price": 99.99,
+    "tags": ["blender", "smoothie", "crushing", "large-capacity", "kitchen-appliance"]
+  },
+  {
+    "id": "prod-018",
+    "title": "Instant Pot Duo 7-in-1 Electric Pressure Cooker 6 Qt",
+    "description": "Replaces 7 kitchen appliances: pressure cooker, slow cooker, rice cooker, steamer, sauté pan, yogurt maker, and food warmer. 13 one-touch programs including soup, beans, rice, poultry, meat, and dessert. Delayed start and keep-warm functions. UL certified safety features with 10 proven safety mechanisms. Stainless steel inner pot is dishwasher safe.",
+    "brand": "Instant Pot",
+    "category": "Kitchen",
+    "price": 79.95,
+    "tags": ["pressure-cooker", "slow-cooker", "multi-cooker", "rice-cooker", "kitchen-appliance"]
+  },
+  {
+    "id": "prod-019",
+    "title": "Vitamix 5200 Variable Speed Blender",
+    "description": "Aircraft-grade stainless steel blades accelerate from 0 to 37,000 RPM, creating enough friction heat to cook soups directly in the container. Variable speed control with 10 settings for precise texture. Self-cleaning in 30-60 seconds with warm water and a drop of dish soap. 64-ounce low-profile container fits under standard kitchen cabinets. Tamper included for processing thick blends.",
+    "brand": "Vitamix",
+    "category": "Kitchen",
+    "price": 549.95,
+    "tags": ["blender", "high-performance", "professional", "soups", "smoothies", "kitchen-appliance"]
+  },
+  {
+    "id": "prod-020",
+    "title": "Breville Barista Express Espresso Machine BES870XL",
+    "description": "Integrated conical burr grinder with precise grind size dial grinds beans directly into the portafilter. Digital temperature control delivers water at precisely 200°F for optimal espresso extraction. Third-generation steam wand with micro-foam milk texturing for latte art. Dose-control grinding with freshness indicator. Pressure gauge provides real-time extraction feedback for barista-quality results at home.",
+    "brand": "Breville",
+    "category": "Kitchen",
+    "price": 699.95,
+    "tags": ["espresso", "coffee", "grinder", "barista", "milk-frother", "kitchen-appliance"]
+  }
+]
